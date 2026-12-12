@@ -76,6 +76,57 @@
       color: white;
     }
     .input:focus { outline: none; border-color: rgba(99,102,241,.8); box-shadow: 0 0 0 4px rgba(99,102,241,.16); }
+    .client-strip {
+      overflow: hidden;
+      padding: 1.25rem 0;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      color: #e2e8f0;
+    }
+    .client-strip h2 {
+      margin: 0 1rem .75rem;
+      text-align: center;
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    .client-strip-track {
+      display: flex;
+      width: max-content;
+      animation: client-strip-scroll 28s linear infinite;
+    }
+    .client-strip:hover .client-strip-track,
+    .client-strip:focus .client-strip-track {
+      animation-play-state: paused;
+    }
+    .client-strip-list {
+      display: flex;
+      min-width: 100vw;
+      flex: none;
+      justify-content: space-around;
+      align-items: center;
+      gap: 2rem;
+      margin: 0;
+      padding: 0 1rem;
+      list-style: none;
+      white-space: nowrap;
+    }
+    .client-strip-list li {
+      font-weight: 600;
+    }
+    @keyframes client-strip-scroll {
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .client-strip-track { width: auto; animation: none; }
+      .client-strip-list {
+        min-width: 0;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .5rem 1.5rem;
+        white-space: normal;
+      }
+      .client-strip-list[aria-hidden="true"] { display: none; }
+    }
   </style>
 </head>
 <body class="text-slate-100 antialiased">
@@ -357,6 +408,26 @@
       </div>
     </section>
   </main>
+
+  <section class="client-strip" aria-labelledby="client-strip-title" tabindex="0">
+    <h2 id="client-strip-title">Firme i klubovi s kojima radimo</h2>
+    <div class="client-strip-track">
+      <ul class="client-strip-list" role="list">
+          <li>COLT &amp; LOUNGE BAR</li>
+          <li>JUDO CLUB SPARTA</li>
+          <li>SPARTA GYM</li>
+          <li>HOTEL BANJALUKA</li>
+          <li>i drugi…</li>
+      </ul>
+      <ul class="client-strip-list" aria-hidden="true">
+          <li>COLT &amp; LOUNGE BAR</li>
+          <li>JUDO CLUB SPARTA</li>
+          <li>SPARTA GYM</li>
+          <li>HOTEL BANJALUKA</li>
+          <li>i drugi…</li>
+      </ul>
+    </div>
+  </section>
 
   <footer class="border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400">
